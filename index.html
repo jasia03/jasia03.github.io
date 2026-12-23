@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jane Doe — Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/cat.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+</head>
+<body class="home">
+
+  <div class="layout">
+    <!-- Filled in by js/layout.js -->
+    <aside id="sidebar"></aside>
+
+    <!-- The star graph -->
+    <main id="graph-wrap">
+      <p class="hint">Tap on a node to zoom in</p>
+
+      <!-- Shown only when zoomed into a section -->
+      <nav id="focusbar">
+        <button id="back" class="pill">← Back</button>
+        <span id="focus-name"></span>
+        <a id="open-page" class="pill" href="#">Full page →</a>
+      </nav>
+
+      <svg id="graph"></svg>
+    </main>
+  </div>
+
+  <div id="fade"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <!-- your content: profile first, then one file per section (this order = sidebar order) -->
+  <script src="js/data/profile.js"></script>
+  <script src="js/data/education.js"></script>
+  <script src="js/data/projects.js"></script>
+  <script src="js/data/experience.js"></script>
+  <script src="js/data/skills.js"></script>
+  <script src="js/data/competitions.js"></script>
+  <script src="js/data/certifications.js"></script>
+  <script src="js/data/research.js"></script>
+  <script src="js/data/leadership.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/cat.js" defer></script>
+  <script src="js/graph.js"></script>
+</body>
+</html>

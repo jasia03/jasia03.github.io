@@ -1,0 +1,257 @@
+/* ============================================================
+   Sleepy cat (js/cat.js)
+   ============================================================ */
+:root,
+[data-theme="day"] {
+  --fur: #4b4662;
+  --fur-far: #37334b;
+  --fur-dark: #2a2640;
+  --cat-eye: #26de81;
+}
+
+[data-theme="night"] {
+  --fur: #cdd3ee;
+  --fur-far: #9aa1c4;
+  --fur-dark: #6c7399;
+  --cat-eye: var(--star);
+}
+
+.socials {
+  position: relative;
+}
+
+@media (max-width: 800px) {
+  .socials {
+    margin-top: 60px;
+  }
+}
+
+/* room for the cat on phones */
+
+#cat {
+  position: absolute;
+  width: 72px;
+  height: 44px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+#cat:not([data-state="sleep"]) {
+  position: fixed;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+#cat svg {
+  display: block;
+  overflow: visible;
+  transition: transform .2s ease-out;
+}
+
+/* smooth turning */
+[data-theme="night"] #cat svg {
+  filter: drop-shadow(0 0 4px #cdd3ee66);
+}
+
+.fur {
+  fill: var(--fur);
+}
+
+.far {
+  fill: var(--fur-far);
+}
+
+/* legs on the far side are a shade darker */
+.near {
+  fill: var(--fur);
+}
+
+.fur-line {
+  fill: none;
+  stroke: var(--fur);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+
+.eye-line {
+  fill: none;
+  stroke: var(--fur-dark);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.eye {
+  fill: var(--cat-eye);
+}
+
+.nose {
+  fill: #ff8fab;
+}
+
+/* one pose at a time */
+.pose-run {
+  display: none;
+}
+
+#cat:not([data-state="sleep"]) .pose-sleep {
+  display: none;
+}
+
+#cat:not([data-state="sleep"]) .pose-run {
+  display: inline;
+}
+
+/* waking up: a quick stretch */
+#cat[data-state="wake"] .pose-run {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: stretch .45s ease-in-out;
+}
+
+@keyframes stretch {
+  40% {
+    transform: scale(1.08, .9);
+  }
+}
+
+/* sleeping: slow breathing + floating z's */
+.breathe {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: breathe 3.5s ease-in-out infinite;
+}
+
+@keyframes breathe {
+
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  50% {
+    transform: scaleY(1.08);
+  }
+}
+
+.z {
+  fill: var(--muted);
+  font-size: 8px;
+  font-weight: 700;
+  animation: snooze 3.5s ease-in-out infinite;
+}
+
+.z2 {
+  animation-delay: 1.75s;
+}
+
+@keyframes snooze {
+  0% {
+    opacity: 0;
+    transform: translate(0, 4px);
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(4px, -6px);
+  }
+}
+
+/* play button above the sleeping cat */
+.cat-play {
+  position: absolute;
+  left: 50%;
+  top: -28px;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  padding: 0 0 0 3px;
+  font-size: 12px;
+  line-height: 28px;
+  cursor: pointer;
+  pointer-events: auto;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  opacity: .6;
+  transition: opacity .2s, box-shadow .2s;
+}
+
+.cat-play:hover {
+  opacity: 1;
+  box-shadow: 0 0 12px -2px var(--muted);
+}
+
+[data-theme="night"] .cat-play:hover {
+  box-shadow: 0 0 12px -2px var(--star);
+}
+
+#cat:not([data-state="sleep"]) .cat-play {
+  display: none;
+}
+
+/* the ball: the outer div only moves, the inner <i> does the effects */
+#cat-ball {
+  position: fixed;
+  left: -6px;
+  top: -6px;
+  z-index: 21;
+  pointer-events: none;
+  display: none;
+}
+
+#cat-ball.show {
+  display: block;
+}
+
+#cat-ball i {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff 0%, #f1f1f7 55%, #c9c9d8 100%);
+  box-shadow: 0 0 10px #ffffffaa, 0 2px 4px #0004;
+  transition: transform .2s;
+}
+
+[data-theme="day"] #cat-ball i {
+  box-shadow: 0 0 0 1px #0002, 0 2px 4px #0003;
+}
+
+#cat-ball.pop i {
+  animation: pop .4s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+@keyframes pop {
+  from {
+    transform: translateY(26px) scale(0);
+  }
+}
+
+#cat-ball.held i {
+  transform: scale(.85);
+}
+
+#cat-ball.drop i {
+  animation: drop .6s ease-in forwards;
+}
+
+@keyframes drop {
+  to {
+    transform: translateY(10px) scale(.5);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .breathe,
+  .z {
+    animation: none;
+  }
+}
