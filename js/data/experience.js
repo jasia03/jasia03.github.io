@@ -11,9 +11,9 @@ addSection({
           body: "Provided front line support to students and staff, addressing inquiries and resolving issues efficiently, Supported OSSE events by handling setup, attendee check-ins, food distribution, and communicating event purpose and resources",
           links: ["?", "*"]
         },
-        {
+        /*{
           id: "x-intern", title: "Security Intern", subtitle: "Example Corp", date: "Summer 2025",
           body: "Built tools that scan ML pipelines for risky dependencies.", links: ["sk-python", "sk-pytorch"]
-        }
+        }*/
       ]
     },);

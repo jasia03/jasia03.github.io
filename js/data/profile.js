@@ -8,12 +8,13 @@ window.PORTFOLIO = {
   profile: {
     name: "Jasia Sanjana",
     title: "A Computer Scientist with broad range of interests",
-    // bio: "I study how machine learning systems fail, and build tools that make them harder to break. Currently a grad student and research assistant.",
+    bio: "( •̀ ω •́ )y",
+//"I study how machine learning systems fail, and build tools that make them harder to break. Currently a grad student and research assistant.",
     resume: "https://drive.google.com/drive/folders/169mmc6vYet2BIg0f9h38cPecXHTH68TW",
     socials: [
-      { label: "Email",    icon: "bi-envelope", url: "mailto:jane.doe@example.com" },
-      { label: "GitHub",   icon: "bi-github",   url: "https://github.com/" },
-      { label: "LinkedIn", icon: "bi-linkedin", url: "https://linkedin.com/" }
+      { label: "Email",    icon: "bi-envelope", url: "mailto:sanjanajasia@gmail.com" },
+      { label: "GitHub",   icon: "bi-github",   url: "https://github.com/jasia03" },
+      { label: "LinkedIn", icon: "bi-linkedin", url: "https://linkedin.com/in/jasia-sanjana/" }
     ]
   },
   sections: []

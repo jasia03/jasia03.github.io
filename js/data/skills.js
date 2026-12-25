@@ -7,11 +7,11 @@ addSection({
       items: [
         { id: "sk-python", title: "Python", subtitle: "Advanced" },
         { id: "sk-pytorch", title: "PyTorch", subtitle: "Advanced" },
-        { id: "sk-nlp", title: "NLP / LLMs", subtitle: "Intermediate" },
+        /*{ id: "sk-nlp", title: "NLP / LLMs", subtitle: "Intermediate" },
         { id: "?", title: "NLP / LLMs", subtitle: "Intermediate" },
         { id: "2", title: "NLP / LLMs", subtitle: "Intermediate" },
         { id: "*", title: "NLP / LLMs", subtitle: "Intermediate" },
         { id: "1", title: "NLP / LLMs", subtitle: "Intermediate" },
-        { id: "sk-js", title: "JavaScript", subtitle: "Intermediate" }
+        { id: "sk-js", title: "JavaScript", subtitle: "Intermediate" }*/
       ]
     },);

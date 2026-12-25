@@ -5,7 +5,7 @@ addSection({
       id: "projects", label: "Projects", color: "#26de81",
       intro: "Things I built.",
       items: [
-        {
+        /*{
           id: "p-monitor", title: "Change Monitor", subtitle: "Data pipeline", date: "2026",
           body: "Tracks daily changes in a public dataset and summarizes them with an LLM.",
           links: ["sk-python", "sk-nlp"]
@@ -19,7 +19,7 @@ addSection({
           id: "p-viz", title: "Attack Visualizer", subtitle: "Web app", date: "2025",
           body: "Interactive demo that shows adversarial examples step by step.",
           links: ["sk-js", "adv-robust"]
-        }
+        }*/
       ]
     },);
 
