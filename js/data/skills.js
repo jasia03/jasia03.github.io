@@ -8,7 +8,7 @@ addSection({
         { id: "sk-python", title: "Python", subtitle: "Advanced" },
         { id: "sk-pytorch", title: "PyTorch", subtitle: "Advanced" },
         /*{ id: "sk-nlp", title: "NLP / LLMs", subtitle: "Intermediate" },
-        { id: "?", title: "NLP / LLMs", subtitle: "Intermediate" },
+        { id: "sk-llm api", title: "LLM API", subtitle: "" },
         { id: "2", title: "NLP / LLMs", subtitle: "Intermediate" },
         { id: "*", title: "NLP / LLMs", subtitle: "Intermediate" },
         { id: "1", title: "NLP / LLMs", subtitle: "Intermediate" },

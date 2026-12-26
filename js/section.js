@@ -34,6 +34,7 @@ sec.items.forEach(item => {
     ${item.subtitle  ? `<p class="subtitle">${item.subtitle}</p>`   : ""}
     ${item.subtitle2 ? `<p class="subtitle2">${item.subtitle2}</p>` : ""}
     ${item.body      ? `<p class="body">${item.body}</p>`           : ""}
+    ${item.bullets   ? `<ul class="bullets">${item.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}
     ${tags           ? `<div class="tags">${tags}</div>`            : ""}
   `;
   list.appendChild(card);
