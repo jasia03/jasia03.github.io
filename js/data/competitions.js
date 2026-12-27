@@ -6,18 +6,22 @@ addSection({
       intro: "Hackathons and challenges.",
       items: [
         {
-          id: "c-cxusda", title: "Challenge X", 
+          id: "c-usda", title: "Challenge X Program", 
           subtitle: "USDA AI Evaluation Engine", subtitle2: "1st place", date: "Spring 2026", 
           body: "Built a modular Python evaluation pipeline to analyze real government helpdesk chatbot conversations", 
-          links: ["sk-python","pr-usda"]
+          links: ["pr-usda"]
         },
 {
-          id: "c-cx", title: "Challenge X", 
-          subtitle: "1st place", date: "2025", body: "Capture-the-flag security competition, team of three.", links: ["sk-python"]
+          id: "c-cpsc2", title: "Challenge X Program", 
+          subtitle: "CPSC Recall Finder", subtitle2: "2nd place", date: "Spring 2026", 
+          body: "Built an automated pipeline using Python and AI models to identify recalled and banned products listed online", 
+          links: ["pr-cpsc2"]
         },
-        /*{
-          id: "c-hack", title: "AI Safety Hackathon", subtitle: "Finalist", date: "2026",
-          body: "Built a prompt-injection detector in 48 hours.", links: ["r-inject"]
-        }*/
+        {
+          id: "c-cpsc1", title: "Challenge X Program", 
+          subtitle: "CPSC automated HTS monitor", subtitle2: "1st place", date: "Fall 2026", 
+          body: "Built an automated tariff-code change monitor to observe changes to the U.S. tariff schedule; relevant to CPSC", 
+          links: ["pr-cpsc1"]
+        }
       ]
     });

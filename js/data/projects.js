@@ -18,16 +18,28 @@ addSection(
             ],
           links: ["sk-python", "sk-llm api"]
         },
-        /*{
-          id: "p-shield", title: "PromptShield", subtitle: "Browser extension", date: "2026",
-          body: "Warns users when a web page hides instructions aimed at AI assistants.",
-          links: ["sk-js", "r-inject"]
+        {
+          id: "pr-cpsc1", title: "Recall Finder", subtitle: "CPSC Recall Finder", date: "Spring 2026",
+          body: "Built an automated AI pipeline using Python and 2 AI models to identify recalled and banned products listed online",
+          bullets:
+            [
+              "Processed 9,318 CPSC recall records and scraped listings from eBay and Craigslist across 10 U.S. cities",
+              "Flagged 20,007 high-risk listings using Sentence Transformers for text similarity and CLIP for image recognition",
+              "Identified 66 repeat offending sellers, demonstrating potential enforcement insights for CPSC",
+              "Developed and deployed a lightweight Streamlit-based frontend/backend system with a real-time interactive dashboard for CPSC reviewers",
+              "Presented the project to CPSC and received positive feedback on the system’s practical impact"
+            ],
+          links: ["sk-SQLite", "sk-sentence transformer", "sk-CLIP"]
         },
         {
-          id: "p-viz", title: "Attack Visualizer", subtitle: "Web app", date: "2025",
-          body: "Interactive demo that shows adversarial examples step by step.",
-          links: ["sk-js", "adv-robust"]
-        }*/
+          id: "pr-cpsc2", title: "HTS monitor", subtitle: "CPSC automated HTS monitor", date: "Fall 2026",
+          body: "Built an automated tariff-code change monitor to observe changes to the U.S. tariff schedule; relevant to CPSC",
+          bullets:
+            [
+              "Created a Chrome extension and a web report that alert staff to new releases and explain each change in plain English, using AI-written summaries with an automatic fact check against invented details."
+            ],
+          links: ["sk-chrome extension", "sk-JS","sk-HTML"]
+        }
       ]
   },);
 
