@@ -20,12 +20,6 @@
   position: relative;
 }
 
-@media (max-width: 800px) {
-  .socials {
-    margin-top: 60px;
-  }
-}
-
 /* room for the cat on phones */
 
 #cat {

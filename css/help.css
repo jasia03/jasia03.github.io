@@ -1,44 +1,138 @@
 /* ============================================================
    "?" help button (js/help.js)
    ============================================================ */
-:root, [data-theme="day"] { --help-glow: #1e3a8a; }
-[data-theme="night"]      { --help-glow: var(--star); }
+:root,
+[data-theme="day"] {
+  --help-glow: #1e3a8a;
+}
 
-#help { position: absolute; top: 16px; right: 18px; z-index: 6; }
-.content { position: relative; }                  /* detail pages: corner of the content area */
+[data-theme="night"] {
+  --help-glow: var(--star);
+}
+
+#help {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  z-index: 6;
+}
+
+.content {
+  position: relative;
+}
+
+/* detail pages: corner of the content area */
 
 .help-btn {
-  width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
   font: 700 17px/1 system-ui, sans-serif;
-  color: var(--help-glow); background: var(--panel);
+  color: var(--help-glow);
+  background: var(--panel);
   border: 1.5px solid var(--help-glow);
   box-shadow: 0 0 10px var(--help-glow), 0 0 22px -4px var(--help-glow);
-  animation: help-glow 2.6s ease-in-out infinite;   /* gentle pulse so people notice it */
+  animation: help-glow 2.6s ease-in-out infinite;
+  /* gentle pulse so people notice it */
 }
-.help-btn:hover, .help-btn[aria-expanded="true"] { animation: none; box-shadow: 0 0 14px var(--help-glow), 0 0 30px -2px var(--help-glow); }
-@keyframes help-glow { 50% { box-shadow: 0 0 4px var(--help-glow), 0 0 12px -6px var(--help-glow); } }
+
+.help-btn:hover,
+.help-btn[aria-expanded="true"] {
+  animation: none;
+  box-shadow: 0 0 14px var(--help-glow), 0 0 30px -2px var(--help-glow);
+}
+
+@keyframes help-glow {
+  50% {
+    box-shadow: 0 0 4px var(--help-glow), 0 0 12px -6px var(--help-glow);
+  }
+}
 
 .help-panel {
-  position: absolute; top: 44px; right: 0;
-  width: 290px; max-width: calc(100vw - 36px);
-  padding: 14px 16px 12px; border-radius: 12px;
-  background: var(--panel); backdrop-filter: blur(10px);
-  border: 1px solid var(--line); color: var(--text);
+  position: absolute;
+  top: 44px;
+  right: 0;
+  width: 290px;
+  max-width: calc(100vw - 36px);
+  padding: 14px 16px 12px;
+  border-radius: 12px;
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  color: var(--text);
   box-shadow: 0 8px 30px #0004, 0 0 18px -8px var(--help-glow);
-  font-size: 14px; line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.5;
   animation: help-in .2s ease-out;
 }
-.help-panel[hidden] { display: none; }
-@keyframes help-in { from { opacity: 0; transform: translateY(-6px); } }
 
-.help-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.help-close { background: none; border: none; color: var(--muted); font-size: 14px; cursor: pointer; padding: 2px 4px; }
-.help-close:hover { color: var(--text); }
+.help-panel[hidden] {
+  display: none;
+}
 
-.help-panel ul { margin-left: 18px; }
-.help-panel li { margin-top: 6px; }
-.help-panel li::marker { color: var(--help-glow); }
-.help-panel b { color: var(--help-glow); font-weight: 600; }
-[data-theme="day"] .help-panel { background: #ffffffee; }
+@keyframes help-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
 
-@media (prefers-reduced-motion: reduce) { .help-btn { animation: none; } }
+.help-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.help-close {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.help-close:hover {
+  color: var(--text);
+}
+
+.help-panel ul {
+  margin-left: 18px;
+}
+
+.help-panel li {
+  margin-top: 6px;
+}
+
+.help-panel li::marker {
+  color: var(--help-glow);
+}
+
+.help-panel b {
+  color: var(--help-glow);
+  font-weight: 600;
+}
+
+[data-theme="day"] .help-panel {
+  background: #ffffffee;
+}
+
+/* phones: the panel spans the screen so it isn't cut off by the narrow sky */
+@media (max-width: 800px) {
+  .help-panel {
+    position: fixed;
+    top: 60px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .help-btn {
+    animation: none;
+  }
+}

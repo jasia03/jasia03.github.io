@@ -202,9 +202,9 @@ function ringTargets(secId) {
   const group = nodes.filter(n => n.section === secId);
   const hub = group.find(n => n.type === "hub");
   const items = group.filter(n => n.type === "item");
-  const cx = width / 2, cy = 30 + height / 2;
-  const Rx = Math.max(110, Math.min(260, width * 0.32));
-  const Ry = Math.max(100, Math.min(220, (height - 200) * 0.36));
+  const cx = width / 2, cy = 40 + height / 2;
+  const Rx = Math.min(260, width * (width < 500 ? 0.27 : 0.32));   // tighter ring on phones
+  const Ry = Math.min(220, (height - 200) * 0.36);
   const targets = new Map([[hub, [cx, cy]]]);
   items.forEach((n, i) => {
     const a = -Math.PI / 2 + i * 2 * Math.PI / items.length;
@@ -241,9 +241,6 @@ function focusSection(secId) {
 
   svg.transition().duration(700).call(zoom.transform, d3.zoomIdentity);
   moveNodes(targets, 700);
-
-  // on phones the graph sits below the sidebar: scroll it into view
-  if (window.innerWidth <= 800) wrap.scrollIntoView({ behavior: "smooth" });
 }
 
 function unfocus() {
