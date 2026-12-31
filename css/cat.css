@@ -249,3 +249,9 @@
     animation: none;
   }
 }
+
+/* phones: the ball can be dragged with a finger */
+#cat-ball.draggable { pointer-events: auto; touch-action: none; }
+#cat-ball.draggable::before { content: ""; position: absolute; inset: -16px; }   /* bigger area to grab */
+#cat-ball.hint i { animation: ball-hint 1.2s ease-in-out infinite; }
+@keyframes ball-hint { 50% { transform: scale(1.35); box-shadow: 0 0 18px #fff; } }

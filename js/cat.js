@@ -1,10 +1,11 @@
 // ============================================================
 //  The sleepy cat.
 //  - Sleeps on the GitHub icon, breathing slowly.
-//  - Desktop: press ▶ and a ball pops out. Move your mouse to
-//    drag the ball around; the cat runs after it and pounces.
+//  - Press ▶ and a ball pops out. The cat runs after it and pounces.
 //    When it catches the ball, it carries it home and sleeps.
-//  - Phones (or "reduce motion" on): it just sleeps.
+//  - Computer: the ball follows your mouse.
+//  - Phone: drag the ball with your finger (or tap where to throw it).
+//  - "Reduce motion" turned on: it just sleeps.
 //  The animation loop only runs while the cat is awake.
 // ============================================================
 (function () {
@@ -19,11 +20,12 @@
   const W = 72, H = 44;                     // cat size (px)
   const MOUTH = { x: 63, y: 20 };           // where the ball sits in its mouth (facing right)
 
-  const canPlay = matchMedia("(hover: hover) and (pointer: fine)").matches &&
-                  !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const touch   = !matchMedia("(hover: hover) and (pointer: fine)").matches;   // phone / tablet
+  const canPlay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SPEED   = touch ? 0.75 : 1;   // a bit slower on small screens
 
   const socials = document.querySelector(".socials");
-  if (!socials) return;
+  if (!socials || socials.offsetParent === null) return;   // no visible sidebar (e.g. phone section pages)
   const perch = socials.querySelector(`[aria-label="${PERCH_ON}"]`) || socials.querySelector("a");
 
   // ---------- 1. Build the cat ----------
@@ -89,7 +91,7 @@
   dock();
   window.addEventListener("resize", () => { if (cat.dataset.state === "sleep") dock(); });
 
-  if (!canPlay) return;                           // phones: the cat just sleeps
+  if (!canPlay) return;                           // reduce motion: the cat just sleeps
 
   // ---------- 3. Legs, tail and body (drawn every frame while awake) ----------
   const svg = cat.querySelector("svg");
@@ -150,8 +152,22 @@
   ball.innerHTML = "<i></i>";                      // outer div moves, inner one pops / shrinks
   document.body.appendChild(ball);
   let bx = 0, by = 0;                              // ball center
-  let mouse = null;
-  window.addEventListener("mousemove", e => { mouse = { x: e.clientX, y: e.clientY }; });
+  let mouse = null, dragging = false;
+  window.addEventListener("mousemove", e => { if (!dragging) mouse = { x: e.clientX, y: e.clientY }; });
+
+  // phones: press on the ball and drag it. It sits a little above your finger so you can see it.
+  if (touch) {
+    ball.classList.add("draggable");
+    const fingerAt = e => ({ x: e.clientX, y: e.clientY - 28 });
+    ball.addEventListener("pointerdown", e => {
+      dragging = true; ball.classList.remove("hint");
+      ball.setPointerCapture(e.pointerId);
+      mouse = fingerAt(e);
+    });
+    ball.addEventListener("pointermove", e => { if (dragging) mouse = fingerAt(e); });
+    ball.addEventListener("pointerup",     () => { dragging = false; });   // let go: the ball stays there
+    ball.addEventListener("pointercancel", () => { dragging = false; });
+  }
 
   // ---------- 5. The game ----------
   let x = 0, y = 0, vx = 0, vy = 0;               // cat top-left + velocity
@@ -169,8 +185,11 @@
     const b = cat.querySelector(".cat-play").getBoundingClientRect();
     bx = b.left + b.width / 2; by = b.top - 30;
     mouse = null;                                 // ball waits until the mouse moves
-    ball.className = "show pop";
-    setTimeout(() => ball.classList.remove("pop"), 400);
+    ball.className = "show pop" + (touch ? " draggable" : "");
+    setTimeout(() => {
+      ball.classList.remove("pop");
+      if (touch && !mouse) ball.classList.add("hint");   // phones: pulse until you touch it
+    }, 400);
 
     document.body.appendChild(cat);               // float over the page
     cat.style.left = cat.style.top = "0px";
@@ -181,7 +200,10 @@
     requestAnimationFrame(tick);
   });
 
-  function setState(s) { state = s; cat.dataset.state = s; }
+  function setState(s) {
+    state = s; cat.dataset.state = s;
+    if (s === "chase") ball.classList.remove("hint");
+  }
 
   // steer toward a point: speed up, turn smoothly, slow down when arriving (if asked)
   function steer(tx, ty, maxSpeed, dt, arrive) {
@@ -206,7 +228,7 @@
 
     // the ball trails behind the cursor, like it's on a short string
     if (mouse && state !== "carry" && state !== "drop") {
-      const k = 1 - Math.exp(-dt * 14);
+      const k = dragging ? 1 : 1 - Math.exp(-dt * 14);   // under your finger, or trailing the mouse
       bx += (mouse.x - bx) * k; by += (mouse.y - by) * k;
     }
 
@@ -218,7 +240,7 @@
     else if (state === "chase") {
       const m = mouth();
       const dist = Math.hypot(bx - m.x, by - m.y);
-      steer(bx - (m.x - x), by - (m.y - y), RUN_SPEED, dt, false);
+      steer(bx - (m.x - x), by - (m.y - y), RUN_SPEED * SPEED, dt, false);
       turn();
       const speed = Math.hypot(vx, vy);
       phase = (phase + speed * dt / lerp(34, 64, Math.min(1, speed / 260))) % 1;
@@ -252,7 +274,7 @@
 
     else if (state === "carry") {                      // trot home with the ball in its mouth
       const h = home();
-      const dist = steer(h.x, h.y, WALK_SPEED, dt, true);
+      const dist = steer(h.x, h.y, WALK_SPEED * SPEED, dt, true);
       turn();
       const speed = Math.hypot(vx, vy);
       phase = (phase + speed * dt / 30) % 1;
@@ -262,7 +284,7 @@
       if (dist < 1.5) {                                // home: drop the ball, curl up
         x = h.x; y = h.y;
         setState("drop");
-        ball.className = "show drop";
+        ball.className = "show drop";            // (also removes "draggable")
         setTimeout(() => { ball.className = ""; dock(); }, 600);
       }
     }

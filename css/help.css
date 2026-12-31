@@ -131,6 +131,10 @@
   }
 }
 
+/* phone homepage: the button sits in the sidebar's top row, next to Day/Night */
+.side-top #help { position: relative; top: auto; right: auto; margin-left: 10px; }
+.side-top .brand { margin-right: auto; }
+
 @media (prefers-reduced-motion: reduce) {
   .help-btn {
     animation: none;
